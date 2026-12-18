@@ -23,22 +23,60 @@
   .tip { margin-top:24px; padding:14px 16px; background:#12161f; border:1px dashed #2a3242; border-radius:10px; font-size:13px; color:var(--muted); line-height:1.6; }
   .tip b { color:var(--text); }
   kbd { background:#232a36; border-radius:4px; padding:1px 6px; font-size:12px; font-family:ui-monospace,monospace; }
+
+  /* Pre-flight checklist */
+  .checklist { background:#101a14; border:1px solid #1e3a28; border-left:4px solid #22c55e; border-radius:10px; padding:16px 18px; margin-bottom:22px; }
+  .checklist h2 { font-size:13px; text-transform:uppercase; letter-spacing:.7px; color:#22c55e; margin-bottom:10px; }
+  .checklist ol { margin-left:18px; font-size:13.5px; line-height:1.85; color:#c9d6cf; }
+  .checklist code { background:#1a2b20; border-radius:4px; padding:1px 5px; font-size:12px; font-family:ui-monospace,monospace; color:#8fe0ab; }
+
+  /* Fallback / don't-say blocks */
+  .fallback { background:#1a1410; border:1px solid #3a2a1a; border-left:4px solid var(--amber); border-radius:10px; padding:16px 18px; margin-top:22px; }
+  .fallback h2 { font-size:13px; text-transform:uppercase; letter-spacing:.7px; color:var(--amber); margin-bottom:10px; }
+  .fallback p { font-size:13.5px; line-height:1.7; color:#d8cbb8; margin-bottom:8px; }
+  .fallback p:last-child { margin-bottom:0; }
+  .fallback em { color:#fff; font-style:normal; }
+
+  .dont { background:#1a1014; border:1px solid #3a1a24; border-left:4px solid #ef4444; border-radius:10px; padding:16px 18px; margin-top:14px; }
+  .dont h2 { font-size:13px; text-transform:uppercase; letter-spacing:.7px; color:#ef4444; margin-bottom:10px; }
+  .dont ul { margin-left:18px; font-size:13.5px; line-height:1.8; color:#d8b8c0; }
+
+  /* Bug-story callout inside a cue */
+  .cue .story {
+    margin-top:10px; padding:10px 12px; background:#141a26;
+    border-left:3px solid #6c8cff; border-radius:6px;
+    font-size:14.5px; line-height:1.6; color:#b8c8e8;
+  }
+  .cue .story b { color:#fff; }
 </style>
 </head>
 <body>
-  <h1>🎬 Tab Debt AI — 2 min demo</h1>
-  <p class="sub">Read the <b>SAY</b> lines. Do the <b>DO</b> actions. Keep it moving.</p>
+  <h1>🎬 Tab Debt AI — demo script</h1>
+  <p class="sub">Read the <b>SAY</b> lines. Do the <b>DO</b> actions. Target ~2:40 — depth beats hitting an exact runtime.</p>
+
+  <div class="checklist">
+    <h2>Pre-flight — do all of this before you hit record</h2>
+    <ol>
+      <li>Extension loaded and <b>reloaded</b> at <code>chrome://extensions</code> (↻ on the card)</li>
+      <li>API key saved — popup shows no amber warning</li>
+      <li>Messy tabs open: <code>./demo-setup.sh</code> (~16 tabs, 3 duplicates)</li>
+      <li><code>results.md</code> open in a Chrome tab, GitHub-rendered</li>
+      <li><code>triage.js</code> open in an editor tab, scrolled to <code>runTriage</code></li>
+      <li>Do one full dry run — confirm the plan renders and the second model is faster</li>
+      <li>Close Slack, mail, notifications. Silence your phone.</li>
+    </ol>
+  </div>
 
   <div class="cue">
     <div class="time">0:00 – 0:15 · HOOK</div>
-    <div class="action">DO: Chrome open with ~15 messy tabs. Extension pinned.</div>
+    <div class="action">DO: Chrome visible with the messy tabs. Extension pinned to the toolbar.</div>
     <div class="say">"Last session I built a tab tracker. This session I gave it a brain. This is <strong>Tab Debt AI</strong>."</div>
   </div>
 
   <div class="cue">
     <div class="time">0:15 – 0:35 · THE PROBLEM</div>
-    <div class="action">DO: Open the popup. Point at the tab count and the provider dropdown.</div>
-    <div class="say">"Counting tabs is easy. The hard part is deciding <strong>what to do</strong> with them. So I send the tab list to an LLM and ask for a plan."</div>
+    <div class="action">DO: Open the popup. Point at the tab count, then the model dropdown.</div>
+    <div class="say">"Counting tabs is easy. The hard part is deciding <strong>what to do</strong> with them. So I send the tab list to an LLM and ask for a plan — and I need that plan to be <strong>machine-readable</strong>, not prose, because the extension acts on it."</div>
   </div>
 
   <div class="cue">
@@ -49,31 +87,52 @@
   </div>
 
   <div class="cue">
-    <div class="time">1:00 – 1:25 · SCHEMA + VALIDATION</div>
-    <div class="action">DO: Scroll to the rendered plan. Show groups, close list, focus plan.</div>
-    <div class="say">"The reply isn't free text — it's JSON validated against a schema. Groups, a safe-to-close list, and an ordered focus plan. I also check every tab ID actually exists, because a hallucinated ID is structurally valid but useless."</div>
+    <div class="time">1:00 – 1:30 · SCHEMA + VALIDATION</div>
+    <div class="action">DO: Scroll to the rendered plan. Point at each section in turn: summary, groups, close list, focus plan.</div>
+    <div class="say">"The reply isn't free text — it's JSON validated against a schema. Groups, a safe-to-close list, and an ordered focus plan. Two layers of checking: first the <strong>structure</strong> — types, required fields, array bounds. Then a <strong>semantic</strong> check that every tab ID actually exists in the input, because a hallucinated ID is structurally valid but useless."</div>
   </div>
 
   <div class="cue">
-    <div class="time">1:25 – 1:45 · RETRY</div>
-    <div class="action">DO: Show the retry path — either trigger it live or show the code in triage.js.</div>
-    <div class="say">"If validation fails, it retries <strong>once</strong> — and it feeds the validator's exact error message back to the model. Most failures are a missing field or an invented ID, and telling the model precisely what broke fixes it."</div>
+    <div class="time">1:30 – 2:00 · RETRY + THE BUG STORY</div>
+    <div class="action">DO: Show <code>triage.js</code> — the retry block in <code>runTriage</code>. Then the <code>describeSchema</code> function.</div>
+    <div class="say">"If validation fails, it retries <strong>once</strong> — feeding the validator's exact error message back to the model. Most failures are a missing field or an invented ID, and telling the model precisely what broke fixes it."</div>
+    <div class="story">
+      "Here's the interesting part. My first benchmark run had a <b>100% retry rate</b> — every single call failed the first attempt. The error was <code>focusPlan[0]: expected object, got string</code>. My prompt described the field in prose but never said each step was an object. The retry masked it, so the bench looked fine at 100% success while silently burning double tokens. The fix: <b>generate the shape spec from the schema itself</b>, so the prompt can't drift from the validator. Retry rate went 100% to zero."
+    </div>
   </div>
 
   <div class="cue">
-    <div class="time">1:45 – 2:10 · TWO MODELS + RESULTS</div>
-    <div class="action">DO: Switch provider to Claude, run again. Then show results.md table.</div>
-    <div class="say">"Same prompt, two models — Gemini 3.5 Flash and Claude Haiku 4.5. I ran 10 fixtures through both and recorded success rate, valid-JSON rate, latency, and cost. Claude came out <strong>2.7× faster and 6.7× cheaper</strong> at identical validity. The table's in the repo."</div>
+    <div class="time">2:00 – 2:30 · TWO MODELS + RESULTS</div>
+    <div class="action">DO: Switch the dropdown to Claude Haiku 4.5, run again — let them see it finish faster. Then switch to the results.md tab.</div>
+    <div class="say">"Same prompt, two models — Gemini 3.5 Flash and Claude Haiku 4.5. I ran 10 fixtures through both and recorded success rate, valid-JSON rate, latency, and cost. Both hit <strong>100% valid on the first attempt</strong>. Claude came out <strong>2.7× faster and 6.7× cheaper</strong> at identical validity. The table's in the repo."</div>
   </div>
 
   <div class="cue">
-    <div class="time">2:10 – 2:20 · CLOSE</div>
-    <div class="action">DO: Back to the popup.</div>
-    <div class="say">"Streaming, schema-validated, self-correcting, and measured. That's <strong>Tab Debt AI</strong>."</div>
+    <div class="time">2:30 – 2:45 · CLOSE</div>
+    <div class="action">DO: Back to the popup with a rendered plan.</div>
+    <div class="say">"Streaming, schema-validated, self-correcting, and measured against a baseline. That's <strong>Tab Debt AI</strong>."</div>
+  </div>
+
+  <div class="fallback">
+    <h2>If something breaks mid-recording</h2>
+    <p><em>API error / rate limit:</em> "Let me show you the benchmark output instead" — switch to <code>results.md</code> and keep going. Don't debug on camera.</p>
+    <p><em>Plan renders but looks odd:</em> keep talking. The plan is model-generated; imperfect grouping is expected and not a bug.</p>
+    <p><em>Stream panel stays empty:</em> stop, reload the extension, re-run. Don't record a broken take.</p>
+    <p><em>You stumble on a line:</em> pause, breathe, restart the sentence. You can trim in QuickTime or just re-record — it's 2 minutes.</p>
+  </div>
+
+  <div class="dont">
+    <h2>Don't say these</h2>
+    <ul>
+      <li>"It uses AI to do smart things" — say what it actually does</li>
+      <li>"I don't know how this part works" — if unsure, skip the detail</li>
+      <li>"This is just a simple project" — don't undersell your own work</li>
+      <li>Any claim you can't point at on screen</li>
+    </ul>
   </div>
 
   <div class="tip">
-    <b>Before recording:</b> run <code>npm run bench</code> so <code>results.md</code> has real numbers — you'll show it on camera. Do a dry run. Upload to YouTube as <b>Unlisted</b>. The assignment requires checking the link works in an incognito window.
+    <b>Upload:</b> YouTube → <b>Unlisted</b>. Then open both links in an <b>incognito window</b> — the video must play and the repo must load without login. The assignment explicitly checks this.
   </div>
 </body>
 </html>
