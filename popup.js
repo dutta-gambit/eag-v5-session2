@@ -42,7 +42,9 @@ async function init() {
 
   const keys = await chrome.storage.local.get(Object.values(KEY_FOR));
   if (!Object.values(keys).some(Boolean)) {
-    setStatus("Add an API key in settings to begin.", "warn");
+    setStatus("No API key yet — click here to add one.", "warn");
+    els.status.classList.add("clickable");
+    els.status.addEventListener("click", () => chrome.runtime.openOptionsPage());
   }
 }
 
@@ -71,7 +73,8 @@ els.triageBtn.addEventListener("click", async () => {
   const apiKey = stored[keyName];
 
   if (!apiKey) {
-    setStatus(`No API key for ${entry.transport}. Open settings.`, "err");
+    setStatus(`No API key for ${entry.transport} — opening settings…`, "err");
+    chrome.runtime.openOptionsPage();
     return;
   }
 

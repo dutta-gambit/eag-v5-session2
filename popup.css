@@ -66,6 +66,12 @@ h1 { font-size: 15px; font-weight: 650; letter-spacing: -0.2px; }
 .status { font-size: 11.5px; color: var(--muted); min-height: 15px; margin-bottom: 10px; }
 .status.warn { color: var(--amber); }
 .status.err { color: var(--red); }
+.status.clickable {
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.status.clickable:hover { color: #ffd08a; }
 
 .stream-wrap {
   background: var(--panel); border: 1px solid var(--border);
