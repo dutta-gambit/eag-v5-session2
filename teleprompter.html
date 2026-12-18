@@ -15,6 +15,11 @@
   .cue .action { font-size:12px; color:var(--amber); margin-bottom:8px; font-style:italic; }
   .cue .say { font-size:17px; line-height:1.55; }
   .cue .say strong { color:#fff; }
+  .cue .say code {
+    background:#232a36; border-radius:4px; padding:1px 5px;
+    font-size:14px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    color:#a8c0ff;
+  }
   .tip { margin-top:24px; padding:14px 16px; background:#12161f; border:1px dashed #2a3242; border-radius:10px; font-size:13px; color:var(--muted); line-height:1.6; }
   .tip b { color:var(--text); }
   kbd { background:#232a36; border-radius:4px; padding:1px 6px; font-size:12px; font-family:ui-monospace,monospace; }
@@ -39,7 +44,8 @@
   <div class="cue">
     <div class="time">0:35 – 1:00 · STREAMING</div>
     <div class="action">DO: Click <b>Triage my tabs</b>. Let the stream panel fill. Point at the char counter ticking.</div>
-    <div class="say">"Watch the stream panel — tokens arrive live over SSE, not in one blocking blob. That's the streaming requirement."</div>
+    <div class="say">"Watch the stream panel — tokens arrive live, not in one blocking blob. The response body is a <strong>ReadableStream</strong>, not a string. I read it chunk by chunk with <code>getReader()</code>, buffer the bytes, and split on the blank-line delimiter that separates SSE events. Each complete event yields a token delta, which the popup appends to the DOM."</div>
+    <div class="say" style="margin-top:10px;font-size:15px;color:#9fb0d0;">"The buffering is the part that matters — network chunks split mid-event, so you can't assume one read equals one event. That's the actual engineering; setting <code>stream: true</code> is the easy part."</div>
   </div>
 
   <div class="cue">
