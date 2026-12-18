@@ -1,0 +1,60 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "TabTriagePlan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["summary", "groups", "close", "focusPlan"],
+  "properties": {
+    "summary": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 400
+    },
+    "groups": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "tabIds", "reason"],
+        "properties": {
+          "name": { "type": "string", "minLength": 2, "maxLength": 60 },
+          "tabIds": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "integer", "minimum": 1 }
+          },
+          "reason": { "type": "string", "minLength": 5, "maxLength": 200 }
+        }
+      }
+    },
+    "close": {
+      "type": "array",
+      "maxItems": 40,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["tabId", "reason"],
+        "properties": {
+          "tabId": { "type": "integer", "minimum": 1 },
+          "reason": { "type": "string", "minLength": 5, "maxLength": 200 }
+        }
+      }
+    },
+    "focusPlan": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["step", "action"],
+        "properties": {
+          "step": { "type": "integer", "minimum": 1, "maximum": 6 },
+          "action": { "type": "string", "minLength": 5, "maxLength": 160 }
+        }
+      }
+    }
+  }
+}

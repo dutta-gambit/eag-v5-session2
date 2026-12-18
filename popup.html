@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tab Debt AI</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <span class="logo">◧</span>
+      <div>
+        <h1>Tab Debt AI</h1>
+        <p class="subtitle" id="tabCount">— tabs open</p>
+      </div>
+    </div>
+    <button id="settingsBtn" class="icon-btn" title="Settings">⚙</button>
+  </header>
+
+  <section class="controls">
+    <select id="modelSelect" class="select"></select>
+    <button id="triageBtn" class="btn btn-primary">Triage my tabs</button>
+  </section>
+
+  <p class="status" id="status"></p>
+
+  <section class="stream-wrap" id="streamWrap" hidden>
+    <div class="stream-head">
+      <span class="stream-label">Streaming</span>
+      <span class="stream-meta" id="streamMeta"></span>
+    </div>
+    <pre class="stream" id="stream"></pre>
+  </section>
+
+  <section class="result" id="result" hidden></section>
+
+  <section class="error-box" id="errorBox" hidden></section>
+
+  <footer class="footer">
+    <span id="footerText">—</span>
+  </footer>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

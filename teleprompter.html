@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tab Debt AI — Teleprompter</title>
+<style>
+  :root { --bg:#0b0d12; --panel:#151922; --text:#e8ecf4; --muted:#7d879c; --accent:#6c8cff; --amber:#f59e0b; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; padding:32px; max-width:900px; margin:0 auto; }
+  h1 { font-size:22px; margin-bottom:4px; }
+  .sub { color:var(--muted); font-size:13px; margin-bottom:24px; }
+  .cue { background:var(--panel); border:1px solid #232a36; border-left:4px solid var(--accent); border-radius:10px; padding:16px 18px; margin-bottom:14px; }
+  .cue .time { font-size:12px; font-weight:700; color:var(--accent); letter-spacing:0.5px; margin-bottom:6px; }
+  .cue .action { font-size:12px; color:var(--amber); margin-bottom:8px; font-style:italic; }
+  .cue .say { font-size:17px; line-height:1.55; }
+  .cue .say strong { color:#fff; }
+  .tip { margin-top:24px; padding:14px 16px; background:#12161f; border:1px dashed #2a3242; border-radius:10px; font-size:13px; color:var(--muted); line-height:1.6; }
+  .tip b { color:var(--text); }
+  kbd { background:#232a36; border-radius:4px; padding:1px 6px; font-size:12px; font-family:ui-monospace,monospace; }
+</style>
+</head>
+<body>
+  <h1>🎬 Tab Debt AI — 2 min demo</h1>
+  <p class="sub">Read the <b>SAY</b> lines. Do the <b>DO</b> actions. Keep it moving.</p>
+
+  <div class="cue">
+    <div class="time">0:00 – 0:15 · HOOK</div>
+    <div class="action">DO: Chrome open with ~15 messy tabs. Extension pinned.</div>
+    <div class="say">"Last session I built a tab tracker. This session I gave it a brain. This is <strong>Tab Debt AI</strong>."</div>
+  </div>
+
+  <div class="cue">
+    <div class="time">0:15 – 0:35 · THE PROBLEM</div>
+    <div class="action">DO: Open the popup. Point at the tab count and the provider dropdown.</div>
+    <div class="say">"Counting tabs is easy. The hard part is deciding <strong>what to do</strong> with them. So I send the tab list to an LLM and ask for a plan."</div>
+  </div>
+
+  <div class="cue">
+    <div class="time">0:35 – 1:00 · STREAMING</div>
+    <div class="action">DO: Click <b>Triage my tabs</b>. Let the stream panel fill. Point at the char counter ticking.</div>
+    <div class="say">"Watch the stream panel — tokens arrive live over SSE, not in one blocking blob. That's the streaming requirement."</div>
+  </div>
+
+  <div class="cue">
+    <div class="time">1:00 – 1:25 · SCHEMA + VALIDATION</div>
+    <div class="action">DO: Scroll to the rendered plan. Show groups, close list, focus plan.</div>
+    <div class="say">"The reply isn't free text — it's JSON validated against a schema. Groups, a safe-to-close list, and an ordered focus plan. I also check every tab ID actually exists, because a hallucinated ID is structurally valid but useless."</div>
+  </div>
+
+  <div class="cue">
+    <div class="time">1:25 – 1:45 · RETRY</div>
+    <div class="action">DO: Show the retry path — either trigger it live or show the code in triage.js.</div>
+    <div class="say">"If validation fails, it retries <strong>once</strong> — and it feeds the validator's exact error message back to the model. Most failures are a missing field or an invented ID, and telling the model precisely what broke fixes it."</div>
+  </div>
+
+  <div class="cue">
+    <div class="time">1:45 – 2:10 · TWO MODELS + RESULTS</div>
+    <div class="action">DO: Switch provider to Claude, run again. Then show results.md table.</div>
+    <div class="say">"Same prompt, two models — Gemini 3.5 Flash and Claude Haiku 4.5. I ran 10 fixtures through both and recorded success rate, valid-JSON rate, latency, and cost. Claude came out <strong>2.7× faster and 6.7× cheaper</strong> at identical validity. The table's in the repo."</div>
+  </div>
+
+  <div class="cue">
+    <div class="time">2:10 – 2:20 · CLOSE</div>
+    <div class="action">DO: Back to the popup.</div>
+    <div class="say">"Streaming, schema-validated, self-correcting, and measured. That's <strong>Tab Debt AI</strong>."</div>
+  </div>
+
+  <div class="tip">
+    <b>Before recording:</b> run <code>npm run bench</code> so <code>results.md</code> has real numbers — you'll show it on camera. Do a dry run. Upload to YouTube as <b>Unlisted</b>. The assignment requires checking the link works in an incognito window.
+  </div>
+</body>
+</html>

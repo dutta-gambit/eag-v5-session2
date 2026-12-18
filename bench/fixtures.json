@@ -1,0 +1,113 @@
+[
+  {
+    "name": "duplicates-heavy",
+    "tabs": [
+      { "id": 1, "title": "GitHub", "url": "https://github.com" },
+      { "id": 2, "title": "GitHub", "url": "https://github.com" },
+      { "id": 3, "title": "GitHub", "url": "https://github.com" },
+      { "id": 4, "title": "YouTube", "url": "https://youtube.com" },
+      { "id": 5, "title": "YouTube", "url": "https://youtube.com" },
+      { "id": 6, "title": "Hacker News", "url": "https://news.ycombinator.com" }
+    ]
+  },
+  {
+    "name": "research-session",
+    "tabs": [
+      { "id": 1, "title": "Attention Is All You Need", "url": "https://arxiv.org/abs/1706.03762" },
+      { "id": 2, "title": "The Illustrated Transformer", "url": "https://jalammar.github.io/illustrated-transformer/" },
+      { "id": 3, "title": "Transformer (deep learning) - Wikipedia", "url": "https://en.wikipedia.org/wiki/Transformer_(deep_learning_architecture)" },
+      { "id": 4, "title": "Hugging Face Docs", "url": "https://huggingface.co/docs" },
+      { "id": 5, "title": "PyTorch Tutorials", "url": "https://pytorch.org/tutorials" },
+      { "id": 6, "title": "Google Scholar", "url": "https://scholar.google.com" },
+      { "id": 7, "title": "Papers with Code", "url": "https://paperswithcode.com" }
+    ]
+  },
+  {
+    "name": "shopping-comparison",
+    "tabs": [
+      { "id": 1, "title": "Sony WH-1000XM5 - Amazon", "url": "https://amazon.com/dp/B09XS7JWHH" },
+      { "id": 2, "title": "Sony WH-1000XM5 - Best Buy", "url": "https://bestbuy.com/site/sony" },
+      { "id": 3, "title": "Sony WH-1000XM5 Review - RTINGS", "url": "https://rtings.com/headphones/reviews/sony/wh-1000xm5" },
+      { "id": 4, "title": "Sony WH-1000XM5 - Walmart", "url": "https://walmart.com/ip/sony" },
+      { "id": 5, "title": "Reddit: XM5 vs XM4", "url": "https://reddit.com/r/headphones/comments/xm5" }
+    ]
+  },
+  {
+    "name": "active-work",
+    "tabs": [
+      { "id": 1, "title": "triage.js — eag-v5", "url": "https://github.dev/dutta/eag-v5/blob/triage.js" },
+      { "id": 2, "title": "Pull Request #42", "url": "https://github.com/dutta/eag-v5/pull/42" },
+      { "id": 3, "title": "CI Build Logs", "url": "https://github.com/dutta/eag-v5/actions/runs/123" },
+      { "id": 4, "title": "Jira: EAG-101", "url": "https://jira.company.com/browse/EAG-101" },
+      { "id": 5, "title": "Figma — Tab Debt AI", "url": "https://figma.com/file/abc123" }
+    ]
+  },
+  {
+    "name": "news-doomscroll",
+    "tabs": [
+      { "id": 1, "title": "Hacker News", "url": "https://news.ycombinator.com" },
+      { "id": 2, "title": "r/programming", "url": "https://reddit.com/r/programming" },
+      { "id": 3, "title": "r/technology", "url": "https://reddit.com/r/technology" },
+      { "id": 4, "title": "TechCrunch", "url": "https://techcrunch.com" },
+      { "id": 5, "title": "The Verge", "url": "https://theverge.com" },
+      { "id": 6, "title": "Ars Technica", "url": "https://arstechnica.com" },
+      { "id": 7, "title": "Lobsters", "url": "https://lobste.rs" },
+      { "id": 8, "title": "Hacker News", "url": "https://news.ycombinator.com" }
+    ]
+  },
+  {
+    "name": "learning-mixed",
+    "tabs": [
+      { "id": 1, "title": "MDN: Fetch API", "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API" },
+      { "id": 2, "title": "Chrome Extensions Docs", "url": "https://developer.chrome.com/docs/extensions" },
+      { "id": 3, "title": "You Don't Know JS", "url": "https://github.com/getify/You-Dont-Know-JS" },
+      { "id": 4, "title": "JavaScript.info", "url": "https://javascript.info" },
+      { "id": 5, "title": "MDN: Fetch API", "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API" },
+      { "id": 6, "title": "Stack Overflow: SSE parsing", "url": "https://stackoverflow.com/questions/12345" }
+    ]
+  },
+  {
+    "name": "travel-planning",
+    "tabs": [
+      { "id": 1, "title": "Flights to Tokyo - Google Flights", "url": "https://google.com/travel/flights" },
+      { "id": 2, "title": "Tokyo Hotels - Booking.com", "url": "https://booking.com/tokyo" },
+      { "id": 3, "title": "Japan Rail Pass", "url": "https://japanrailpass.net" },
+      { "id": 4, "title": "r/JapanTravel", "url": "https://reddit.com/r/JapanTravel" },
+      { "id": 5, "title": "Tokyo Itinerary - Lonely Planet", "url": "https://lonelyplanet.com/japan/tokyo" },
+      { "id": 6, "title": "Flights to Tokyo - Google Flights", "url": "https://google.com/travel/flights" }
+    ]
+  },
+  {
+    "name": "single-tab",
+    "tabs": [{ "id": 1, "title": "Gmail", "url": "https://mail.google.com" }]
+  },
+  {
+    "name": "many-domains",
+    "tabs": [
+      { "id": 1, "title": "Gmail", "url": "https://mail.google.com" },
+      { "id": 2, "title": "Calendar", "url": "https://calendar.google.com" },
+      { "id": 3, "title": "Slack", "url": "https://app.slack.com" },
+      { "id": 4, "title": "Notion", "url": "https://notion.so" },
+      { "id": 5, "title": "Linear", "url": "https://linear.app" },
+      { "id": 6, "title": "Figma", "url": "https://figma.com" },
+      { "id": 7, "title": "GitHub", "url": "https://github.com" },
+      { "id": 8, "title": "Vercel", "url": "https://vercel.com" },
+      { "id": 9, "title": "Sentry", "url": "https://sentry.io" },
+      { "id": 10, "title": "Datadog", "url": "https://datadoghq.com" },
+      { "id": 11, "title": "AWS Console", "url": "https://console.aws.amazon.com" },
+      { "id": 12, "title": "Stripe Dashboard", "url": "https://dashboard.stripe.com" }
+    ]
+  },
+  {
+    "name": "video-binge",
+    "tabs": [
+      { "id": 1, "title": "Fireship - Chrome Extensions", "url": "https://youtube.com/watch?v=abc" },
+      { "id": 2, "title": "Fireship - Rust in 100s", "url": "https://youtube.com/watch?v=def" },
+      { "id": 3, "title": "ThePrimeagen - Vim", "url": "https://youtube.com/watch?v=ghi" },
+      { "id": 4, "title": "YouTube Home", "url": "https://youtube.com" },
+      { "id": 5, "title": "YouTube Home", "url": "https://youtube.com" },
+      { "id": 6, "title": "Netflix", "url": "https://netflix.com" },
+      { "id": 7, "title": "Twitch", "url": "https://twitch.tv" }
+    ]
+  }
+]

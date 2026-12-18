@@ -1,0 +1,19 @@
+{
+  "_comment": "USD per 1M tokens, pulled from https://openrouter.ai/api/v1/models on 2026-12-18. models.js is the source of truth for the app; this file is kept for reference.",
+  "google/gemini-3.5-flash": {
+    "inputPer1M": 1.5,
+    "outputPer1M": 9.0
+  },
+  "anthropic/claude-haiku-4.5": {
+    "inputPer1M": 1.0,
+    "outputPer1M": 5.0
+  },
+  "gemini-2.5-flash": {
+    "inputPer1M": 0.3,
+    "outputPer1M": 2.5
+  },
+  "claude-haiku-4-5": {
+    "inputPer1M": 1.0,
+    "outputPer1M": 5.0
+  }
+}
