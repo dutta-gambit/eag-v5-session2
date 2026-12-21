@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tab Debt Agent</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <span class="logo">◧</span>
+      <div>
+        <h1>Tab Debt Agent</h1>
+        <p class="subtitle" id="tabCount">— tabs open</p>
+      </div>
+    </div>
+    <button id="settingsBtn" class="icon-btn" title="Settings">⚙</button>
+  </header>
+
+  <section class="controls">
+    <input id="promptInput" class="input" type="text"
+      placeholder="e.g. Find duplicate tabs and close them" />
+    <button id="runBtn" class="btn btn-primary">Run</button>
+  </section>
+
+  <div class="examples" id="examples">
+    <button class="chip" data-prompt="Find any duplicate tabs and close the extras.">Close duplicates</button>
+    <button class="chip" data-prompt="Which of my tabs will take the longest to read?">Reading time</button>
+    <button class="chip" data-prompt="Group my tabs by topic into named tab groups.">Group by topic</button>
+  </div>
+
+  <p class="status" id="status"></p>
+
+  <section class="trace" id="trace"></section>
+
+  <footer class="footer">
+    <span id="footerText">—</span>
+  </footer>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

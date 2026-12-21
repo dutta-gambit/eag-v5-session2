@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Tab Debt Agent",
+  "version": "3.0.0",
+  "description": "Agentic tab manager: an LLM loops over tools to inspect, group, and clean up your tabs — showing its full reasoning chain.",
+  "permissions": ["tabs", "storage", "scripting", "tabGroups", "favicon"],
+  "host_permissions": [
+    "https://openrouter.ai/*",
+    "https://*/*",
+    "http://*/*"
+  ],
+  "action": {
+    "default_title": "Tab Debt Agent",
+    "default_popup": "popup.html"
+  },
+  "options_page": "options.html",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

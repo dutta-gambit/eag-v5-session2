@@ -1,0 +1,115 @@
+:root {
+  --bg: #0f1115;
+  --panel: #171a21;
+  --panel-2: #1e222b;
+  --border: #2a2f3a;
+  --text: #e6e9ef;
+  --muted: #8b93a7;
+  --accent: #6c8cff;
+  --green: #22c55e;
+  --amber: #f59e0b;
+  --red: #ef4444;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  width: 440px;
+  max-height: 600px;
+  overflow-y: auto;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  padding: 14px;
+}
+body::-webkit-scrollbar { width: 8px; }
+body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 8px; }
+
+.header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.logo {
+  display: grid; place-items: center; width: 34px; height: 34px;
+  border-radius: 10px; background: linear-gradient(135deg, #6c8cff, #9b6cff);
+  color: #fff; font-size: 18px;
+}
+h1 { font-size: 15px; font-weight: 650; letter-spacing: -0.2px; }
+.subtitle { font-size: 11px; color: var(--muted); margin-top: 1px; }
+
+.icon-btn {
+  border: 1px solid var(--border); background: var(--panel); color: var(--muted);
+  width: 30px; height: 30px; border-radius: 9px; cursor: pointer; font-size: 14px;
+}
+.icon-btn:hover { color: var(--text); background: var(--panel-2); }
+
+.controls { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-bottom: 8px; }
+
+.input {
+  background: var(--panel); color: var(--text); border: 1px solid var(--border);
+  border-radius: 10px; padding: 9px 11px; font-size: 12.5px;
+}
+.input:focus { outline: none; border-color: var(--accent); }
+.input::placeholder { color: #5f6779; }
+
+.btn {
+  border: 1px solid var(--border); background: var(--panel); color: var(--text);
+  border-radius: 10px; padding: 9px 16px; font-size: 12px; font-weight: 600;
+  cursor: pointer; transition: background .15s, opacity .15s;
+}
+.btn:hover:not(:disabled) { background: var(--panel-2); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-primary {
+  background: linear-gradient(135deg, #6c8cff, #8a6cff);
+  border-color: transparent; color: #fff;
+}
+.btn-primary:hover:not(:disabled) { filter: brightness(1.1); background: linear-gradient(135deg, #6c8cff, #8a6cff); }
+
+.examples { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+.chip {
+  border: 1px solid var(--border); background: var(--panel); color: var(--muted);
+  border-radius: 99px; padding: 4px 10px; font-size: 11px; cursor: pointer;
+}
+.chip:hover { color: var(--text); border-color: #3a4150; background: var(--panel-2); }
+
+.status { font-size: 11.5px; color: var(--muted); min-height: 15px; margin-bottom: 10px; }
+.status.warn { color: var(--amber); }
+.status.err { color: var(--red); }
+.status.clickable { cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+
+.trace { display: flex; flex-direction: column; gap: 8px; }
+
+/* Timeline entries */
+.entry {
+  background: var(--panel); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 10px 12px;
+}
+.entry-head {
+  display: flex; align-items: center; gap: 8px; margin-bottom: 6px;
+}
+.entry-badge {
+  font-size: 9.5px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .5px; padding: 2px 6px; border-radius: 5px;
+}
+.badge-llm { background: #1a2140; color: #9fb0ff; border: 1px solid #2a3560; }
+.badge-tool { background: #1a2b20; color: #8fe0ab; border: 1px solid #1e3a28; }
+.badge-result { background: #241f12; color: #f0c674; border: 1px solid #4a3a1a; }
+.badge-final { background: #1f1a2e; color: #c9a8ff; border: 1px solid #3a2a5a; }
+.badge-error { background: #241618; color: #ffb4b4; border: 1px solid #4a2a2a; }
+
+.entry-step { font-size: 10px; color: var(--muted); margin-left: auto; }
+.entry-name { font-size: 12px; font-weight: 650; color: var(--text); }
+.entry-text { font-size: 12.5px; line-height: 1.55; color: #d3d9e6; white-space: pre-wrap; }
+.entry-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10.5px; line-height: 1.5; color: #9fb0d0;
+  background: #12151c; border-radius: 8px; padding: 8px 10px;
+  white-space: pre-wrap; word-break: break-word;
+  max-height: 140px; overflow-y: auto;
+}
+.entry-error { font-size: 12px; color: #ffb4b4; line-height: 1.5; }
+
+.footer {
+  margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border);
+  font-size: 10.5px; color: var(--muted); text-align: center;
+}

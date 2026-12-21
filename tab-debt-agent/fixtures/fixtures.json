@@ -1,0 +1,22 @@
+{
+  "messy-tabs": {
+    "tabs": [
+      { "id": 1, "title": "GitHub", "url": "https://github.com", "pinned": false, "audible": false },
+      { "id": 2, "title": "GitHub", "url": "https://github.com/", "pinned": false, "audible": false },
+      { "id": 3, "title": "GitHub", "url": "https://github.com#top", "pinned": false, "audible": false },
+      { "id": 4, "title": "YouTube", "url": "https://www.youtube.com", "pinned": false, "audible": false },
+      { "id": 5, "title": "YouTube", "url": "https://www.youtube.com/", "pinned": false, "audible": false },
+      { "id": 6, "title": "Hacker News", "url": "https://news.ycombinator.com", "pinned": false, "audible": false },
+      { "id": 7, "title": "Attention Is All You Need", "url": "https://arxiv.org/abs/1706.03762", "pinned": false, "audible": false },
+      { "id": 8, "title": "The Illustrated Transformer", "url": "https://jalammar.github.io/illustrated-transformer/", "pinned": false, "audible": false },
+      { "id": 9, "title": "MDN: Fetch API", "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API", "pinned": false, "audible": false },
+      { "id": 10, "title": "Chrome Extensions Docs", "url": "https://developer.chrome.com/docs/extensions", "pinned": false, "audible": false }
+    ],
+    "pageText": {
+      "7": "The dominant sequence transduction models are based on complex recurrent or convolutional neural networks. We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely. Experiments on two machine translation tasks show these models to be superior in quality while being more parallelizable and requiring significantly less time to train.",
+      "8": "The Transformer is a neural network architecture that has revolutionized natural language processing. In this post we will take a close look at the model and understand how it works. We will start with a high level overview and then dive into the details of self-attention, multi-head attention, positional encoding, and the encoder-decoder structure. By the end you should have a solid mental model of how attention works.",
+      "9": "The Fetch API provides an interface for fetching resources including across the network. It will seem familiar to anyone who has used XMLHttpRequest, but the new API provides a more powerful and flexible feature set. Fetch provides a generic definition of Request and Response objects. This allows them to be used wherever such objects are needed, such as service workers and Cache.",
+      "10": "Chrome extensions are software programs, built on web technologies such as HTML, CSS, and JavaScript, that enable the user to customize the behavior of the Chrome browser. They can modify the UI, interact with the browser's tabs and windows, and communicate with external servers. Extensions are built on a manifest file that describes their capabilities and permissions."
+    }
+  }
+}
